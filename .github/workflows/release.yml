@@ -20,6 +20,7 @@ jobs:
 
       - name: Get libclang_rt.osx.a
         run:  |
+          ls "${{ env.llvm }}"
           find "$llvm" -name "*.a"
           cp $(find "$llvm" -name "libclang_rt.osx.a" -type f | head -n 1) .
 
