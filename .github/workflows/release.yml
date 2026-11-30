@@ -5,6 +5,9 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -19,7 +22,9 @@ jobs:
         run: echo "VERSION=$(${llvm}/bin/clang --version | grep version | cut -d' ' -f4)" >> "$GITHUB_ENV"
 
       - name: Get libclang_rt.osx.a
-        run:  cp $(find "${{ env.llvm }}/lib/clang" -name "libclang_rt.osx.a") .
+        run:  |
+          cp $(find "${{ env.llvm }}/lib/clang" -name "libclang_rt.osx.a") .
+          ls ./*.a
 
       - name: Release
         uses: softprops/action-gh-release@v3
