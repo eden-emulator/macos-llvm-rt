@@ -24,10 +24,11 @@ jobs:
       - name: Get libclang_rt.osx.a
         run:  |
           cp $(find "${{ env.llvm }}/lib/clang" -name "libclang_rt.osx.a") .
-          ls ./*.a
+          ls -lh ./*.a
+          tar --zstd -cf libclang_rt.osx.a.tar.zst ./*.a
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
-          files: ./*.a
+          files: ./*.tar.zst
