@@ -19,10 +19,12 @@ jobs:
         run: echo "VERSION=$(${llvm}/bin/clang --version | grep version | cut -d' ' -f4)" >> "$GITHUB_ENV"
 
       - name: Get libclang_rt.osx.a
-        run: cp $(find "$llvm" -name "libclang_rt.osx.a" -type f | head -n 1) .
+        run:  |
+          find "$llvm" -name "*.a"
+          cp $(find "$llvm" -name "libclang_rt.osx.a" -type f | head -n 1) .
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
-          files: libclang_rt.osx.a
+          files: ./*.a
