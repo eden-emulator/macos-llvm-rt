@@ -1,0 +1,28 @@
+name: Publish libclang_rt.osx.a
+
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Install clang
+        run: |
+          brew update
+          brew install llvm
+          echo "llvm=$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          
+      - name: Get clang version
+        run: echo "VERSION=$(${llvm}/bin/clang --version | grep version | cut -d' ' -f4)" >> "$GITHUB_ENV"
+
+      - name: Get libclang_rt.osx.a
+        run: cp $(find "$llvm" -name "libclang_rt.osx.a" -type f | head -n 1) .
+
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.VERSION }}
+          files: libclang_rt.osx.a
