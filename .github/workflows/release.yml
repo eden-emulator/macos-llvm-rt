@@ -23,6 +23,9 @@ jobs:
           ls "${{ env.llvm }}"
           ls "${{ env.llvm }}/lib"
           ls "${{ env.llvm }}/lib/clang"
+          ls "${{ env.llvm }}/lib/clang/23"
+          ls "${{ env.llvm }}/lib/clang/23/lib"
+          ls "${{ env.llvm }}/lib/clang/23/lib/darwin"
           find "${{ env.llvm }}" -name "*.a"
           cp $(find "${{ env.llvm }}" -name "libclang_rt.osx.a" -type f | head -n 1) .
 
